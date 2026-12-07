@@ -15,22 +15,17 @@
 
 body{
     min-height:100vh;
-    font-family:Arial, sans-serif;
+    font-family:Arial,sans-serif;
     background:#020b1c;
     color:white;
     overflow-x:hidden;
 }
 
-/* GLOBAL BACKGROUND */
-
 .background{
     position:fixed;
     inset:0;
-    background:
-    radial-gradient(circle at 50% 45%,
-    #123e68 0%,
-    #071c36 35%,
-    #020817 75%);
+    background:radial-gradient(circle at 50% 45%,
+    #123e68 0%,#071c36 35%,#020817 75%);
     z-index:-3;
 }
 
@@ -44,13 +39,10 @@ body{
     top:50%;
     left:50%;
     transform:translate(-50%,-50%);
-    background:
-    radial-gradient(circle at 35% 30%,
+    background:radial-gradient(circle at 35% 30%,
     rgba(65,160,210,.4),
-    rgba(3,30,65,.7) 55%,
-    #020817 75%);
-    box-shadow:
-    0 0 70px rgba(36,155,220,.2),
+    rgba(3,30,65,.7) 55%,#020817 75%);
+    box-shadow:0 0 70px rgba(36,155,220,.2),
     inset -25px -20px 60px #000;
     border:1px solid rgba(212,175,55,.25);
     animation:globe 35s linear infinite;
@@ -63,20 +55,12 @@ body{
     inset:0;
     border-radius:50%;
     background:
-    repeating-linear-gradient(
-    0deg,
-    transparent 0px,
-    transparent 65px,
-    rgba(255,255,255,.08) 66px,
-    transparent 68px
-    ),
-    repeating-linear-gradient(
-    90deg,
-    transparent 0px,
-    transparent 65px,
-    rgba(255,255,255,.08) 66px,
-    transparent 68px
-    );
+    repeating-linear-gradient(0deg,
+    transparent 0px,transparent 65px,
+    rgba(255,255,255,.08) 66px,transparent 68px),
+    repeating-linear-gradient(90deg,
+    transparent 0px,transparent 65px,
+    rgba(255,255,255,.08) 66px,transparent 68px);
     mask-image:radial-gradient(circle,black 50%,transparent 75%);
 }
 
@@ -86,8 +70,6 @@ body{
     inset:10%;
     border-radius:50%;
     border:1px solid rgba(212,175,55,.35);
-    box-shadow:
-    0 0 25px rgba(212,175,55,.15);
 }
 
 @keyframes globe{
@@ -108,82 +90,89 @@ body{
     background-size:250px 250px;
 }
 
-/* MAIN */
-
 .container{
     width:100%;
     max-width:600px;
     margin:auto;
-    padding:35px 22px 50px;
+    padding:35px 18px 50px;
     text-align:center;
     position:relative;
 }
 
-.logo{
-    width:85px;
-    height:85px;
-    margin:10px auto 18px;
-    border:2px solid #d7b65c;
-    border-radius:50%;
+/* CELEBRATION QUESTIONS */
+
+.question-list{
     display:flex;
-    align-items:center;
-    justify-content:center;
-    color:#e6c76b;
-    font-size:30px;
-    font-weight:bold;
-    box-shadow:0 0 25px rgba(215,182,92,.25);
+    flex-direction:column;
+    gap:17px;
+    margin:20px 0 30px;
 }
 
-.brand{
-    color:#e6c76b;
-    font-size:13px;
-    letter-spacing:5px;
-    font-weight:bold;
+.question-circle{
+    position:relative;
+    border-radius:60px;
+    padding:17px 12px;
+    background:rgba(5,25,48,.85);
+    border:1px solid rgba(255,255,255,.15);
+    overflow:hidden;
+    box-shadow:0 0 20px rgba(0,0,0,.3);
 }
 
-h1{
-    margin-top:20px;
-    font-size:34px;
-    line-height:1.2;
-    color:#fff;
-    letter-spacing:1px;
-}
-
-h1 span{
-    color:#e5c263;
-}
-
-.tagline{
-    margin-top:13px;
-    color:#c4d5e7;
-    font-size:14px;
-    letter-spacing:1px;
-}
-
-.line{
+.question-circle:before{
+    content:"";
+    position:absolute;
     width:90px;
-    height:2px;
-    background:#d7b65c;
-    margin:25px auto;
+    height:3px;
+    top:0;
+    left:-100px;
+    background:#ff1717;
+    box-shadow:0 0 8px #ff0000,
+               0 0 18px #ff0000;
+    animation:redLight 3s linear infinite;
+}
+
+.question-circle:after{
+    content:"";
+    position:absolute;
+    width:90px;
+    height:3px;
+    bottom:0;
+    right:-100px;
+    background:#ff1717;
+    box-shadow:0 0 8px #ff0000,
+               0 0 18px #ff0000;
+    animation:redLightReverse 3s linear infinite;
+}
+
+@keyframes redLight{
+    0%{left:-100px;}
+    100%{left:100%;}
+}
+
+@keyframes redLightReverse{
+    0%{right:-100px;}
+    100%{right:100%;}
+}
+
+.question-circle p{
+    position:relative;
+    z-index:2;
+    color:#e6c76b;
+    font-size:16px;
+    font-weight:bold;
+    letter-spacing:1px;
+    white-space:nowrap;
 }
 
 /* INSTRUCTIONS */
 
 .instructions{
     margin:25px 0;
-    padding:25px 20px;
+    padding:20px;
     background:rgba(5,25,48,.78);
     border:1px solid rgba(215,182,92,.35);
     border-radius:15px;
     text-align:left;
-}
-
-.instructions h2{
-    text-align:center;
-    color:#e6c76b;
-    font-size:17px;
-    margin-bottom:20px;
-    letter-spacing:1px;
 }
 
 .instructions p{
@@ -273,8 +262,6 @@ button:active{
     50%{opacity:.2;}
 }
 
-/* FOOTER */
-
 .footer{
     margin-top:35px;
     color:#91a9c4;
@@ -287,8 +274,11 @@ button:active{
 }
 
 @media(max-width:400px){
-    h1{font-size:28px;}
-    .container{padding:25px 16px;}
+    .container{padding:25px 12px;}
+    .question-circle p{
+        font-size:13px;
+        letter-spacing:.5px;
+    }
     .timer{font-size:42px;}
 }
 </style>
@@ -302,24 +292,19 @@ button:active{
 
 <main class="container">
 
-<div class="logo">K</div>
+<section class="question-list">
 
-<div class="brand">KULZZY RADIO</div>
+    <div class="question-circle">
+        <p>WHAT ARE YOU CELEBRATING TODAY?</p>
+    </div>
 
-<h1>
-CELEBRATION<br>
-<span>VOICES</span>
-</h1>
+    <div class="question-circle">
+        <p>WHO ARE YOU CELEBRATING TODAY?</p>
+    </div>
 
-<p class="tagline">
-YOUR VOICE. YOUR CELEBRATION. OUR WORLD.
-</p>
-
-<div class="line"></div>
+</section>
 
 <section class="instructions">
-
-<h2>HOW TO PARTICIPATE</h2>
 
 <p><span>✦</span> Record your celebration message in English.</p>
 
@@ -350,95 +335,88 @@ SUBMIT VOICE TO KULZZY
 </section>
 
 <div class="footer">
-
 <strong>CELEBRATING LIVES EVERYDAY</strong>
-
 <br>
-
 KULZZY RADIO CELEBRATION VOICES
-
 <br>
-
 GLOBAL VOICES. GLOBAL CELEBRATIONS.
-
 </div>
 
 </main>
 
 <script>
 
-const recordBtn = document.getElementById("recordBtn");
-const submitBtn = document.getElementById("submitBtn");
-const timerDisplay = document.getElementById("timer");
-const statusDisplay = document.getElementById("status");
+const recordBtn=document.getElementById("recordBtn");
+const submitBtn=document.getElementById("submitBtn");
+const timerDisplay=document.getElementById("timer");
+const statusDisplay=document.getElementById("status");
 
 let recorder;
-let audioChunks = [];
-let audioBlob = null;
+let audioChunks=[];
+let audioBlob=null;
 let countdown;
-let seconds = 20;
-let recording = false;
+let seconds=20;
+let recording=false;
 
-const API_URL = "/api/voices";
+const API_URL="/api/voices";
 
 function showTime(value){
-    timerDisplay.textContent =
-    "00:" + String(value).padStart(2,"0");
+    timerDisplay.textContent=
+    "00:"+String(value).padStart(2,"0");
 }
 
-recordBtn.addEventListener("click", async ()=>{
+recordBtn.addEventListener("click",async()=>{
 
-    if(recording) return;
+    if(recording)return;
 
     try{
 
-        const stream = await navigator.mediaDevices.getUserMedia({
+        const stream=await navigator.mediaDevices.getUserMedia({
             audio:true
         });
 
-        const mimeType =
-            MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
-            ? "audio/webm;codecs=opus"
-            : "audio/webm";
+        const mimeType=
+        MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+        ?"audio/webm;codecs=opus"
+        :"audio/webm";
 
-        recorder = new MediaRecorder(stream,{
+        recorder=new MediaRecorder(stream,{
             mimeType:mimeType
         });
 
-        audioChunks = [];
-        audioBlob = null;
-        seconds = 20;
-        recording = true;
+        audioChunks=[];
+        audioBlob=null;
+        seconds=20;
+        recording=true;
 
-        submitBtn.disabled = true;
+        submitBtn.disabled=true;
 
-        recorder.ondataavailable = event=>{
+        recorder.ondataavailable=event=>{
             if(event.data.size>0){
                 audioChunks.push(event.data);
             }
         };
 
-        recorder.onstop = ()=>{
+        recorder.onstop=()=>{
 
-            audioBlob = new Blob(audioChunks,{
+            audioBlob=new Blob(audioChunks,{
                 type:recorder.mimeType
             });
 
             stream.getTracks().forEach(track=>track.stop());
 
-            recording = false;
-
+            recording=false;
             clearInterval(countdown);
 
-            recordBtn.disabled = false;
-            recordBtn.textContent = "🎙 RECORD AGAIN";
+            recordBtn.disabled=false;
+            recordBtn.textContent="🎙 RECORD AGAIN";
 
             if(audioBlob.size>0){
-                submitBtn.disabled = false;
-                statusDisplay.textContent =
+                submitBtn.disabled=false;
+                statusDisplay.textContent=
                 "Recording complete. Your voice is ready to submit.";
             }else{
-                statusDisplay.textContent =
+                statusDisplay.textContent=
                 "No audio recorded. Please try again.";
             }
 
@@ -446,20 +424,19 @@ recordBtn.addEventListener("click", async ()=>{
 
         recorder.start();
 
-        recordBtn.disabled = true;
+        recordBtn.disabled=true;
 
-        recordBtn.innerHTML =
+        recordBtn.innerHTML=
         '<span class="recording-dot"></span> RECORDING';
 
-        statusDisplay.textContent =
+        statusDisplay.textContent=
         "Your celebration voice is being recorded.";
 
         showTime(20);
 
-        countdown = setInterval(()=>{
+        countdown=setInterval(()=>{
 
             seconds--;
-
             showTime(seconds);
 
             if(seconds<=0){
@@ -471,33 +448,31 @@ recordBtn.addEventListener("click", async ()=>{
                 }
 
                 timerDisplay.textContent="00:00";
-
             }
 
         },1000);
 
     }catch(error){
 
-        statusDisplay.textContent =
+        statusDisplay.textContent=
         "Microphone access is required. Please allow microphone permission.";
 
     }
 
 });
 
+submitBtn.addEventListener("click",async()=>{
 
-submitBtn.addEventListener("click",async ()=>{
+    if(!audioBlob)return;
 
-    if(!audioBlob) return;
+    submitBtn.disabled=true;
 
-    submitBtn.disabled = true;
-
-    statusDisplay.textContent =
+    statusDisplay.textContent=
     "Sending your celebration voice to Kulzzy Radio...";
 
     try{
 
-        const formData = new FormData();
+        const formData=new FormData();
 
         formData.append(
             "audio",
@@ -505,30 +480,28 @@ submitBtn.addEventListener("click",async ()=>{
             "celebration-voice.webm"
         );
 
-        const response = await fetch(API_URL,{
+        const response=await fetch(API_URL,{
             method:"POST",
             body:formData
         });
 
-        const result = await response.json();
+        const result=await response.json();
 
-        if(!response.ok || !result.success){
-            throw new Error(result.message || "Submission failed");
+        if(!response.ok||!result.success){
+            throw new Error(result.message||"Submission failed");
         }
 
-        statusDisplay.textContent =
+        statusDisplay.textContent=
         "✓ YOUR VOICE HAS BEEN SUCCESSFULLY SENT TO KULZZY RADIO!";
 
-        audioBlob = null;
-
+        audioBlob=null;
         timerDisplay.textContent="00:20";
-
         recordBtn.textContent="🎙 RECORD VOICE";
         submitBtn.disabled=true;
 
     }catch(error){
 
-        statusDisplay.textContent =
+        statusDisplay.textContent=
         "Submission failed. Please try again.";
 
         submitBtn.disabled=false;
