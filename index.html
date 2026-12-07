@@ -304,8 +304,6 @@ button:active{
 
 </section>
 
-<!-- UPDATED INSTRUCTIONS -->
-
 <section class="instructions">
 
     <p>Record 20 seconds of your celebration or someone you are celebrating.</p>
@@ -360,7 +358,7 @@ let countdown;
 let seconds=20;
 let recording=false;
 
-const API_URL="/api/voices";
+const API_URL="https://kulzzy-celebration-voices.donshangti2.workers.dev/api/voices";
 
 function showTime(value){
     timerDisplay.textContent=
@@ -370,6 +368,18 @@ function showTime(value){
 recordBtn.addEventListener("click",async()=>{
 
     if(recording)return;
+
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+        statusDisplay.textContent=
+        "Your browser does not support microphone recording. Please use a modern browser.";
+        return;
+    }
+
+    if(!window.MediaRecorder){
+        statusDisplay.textContent=
+        "Your browser does not support audio recording.";
+        return;
+    }
 
     try{
 
@@ -487,7 +497,13 @@ submitBtn.addEventListener("click",async()=>{
             body:formData
         });
 
-        const result=await response.json();
+        let result;
+
+        try{
+            result=await response.json();
+        }catch(parseError){
+            throw new Error("The server returned an unexpected response.");
+        }
 
         if(!response.ok||!result.success){
             throw new Error(result.message||"Submission failed");
@@ -504,7 +520,7 @@ submitBtn.addEventListener("click",async()=>{
     }catch(error){
 
         statusDisplay.textContent=
-        "Submission failed. Please try again.";
+        error.message||"Submission failed. Please try again.";
 
         submitBtn.disabled=false;
 
