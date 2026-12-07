@@ -115,6 +115,11 @@ button{
     color:#071426;
 }
 
+.login-btn:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+}
+
 .message{
     font-size:13px;
     margin-top:15px;
@@ -380,8 +385,6 @@ audio{
 
     </div>
 
-    <!-- PLAYER -->
-
     <section class="player">
 
         <h2>LIVE BROADCAST PLAYER</h2>
@@ -394,17 +397,11 @@ audio{
 
         <div class="controls">
 
-            <button id="previousBtn">
-                PREVIOUS
-            </button>
+            <button id="previousBtn">PREVIOUS</button>
 
-            <button id="playPauseBtn">
-                PLAY
-            </button>
+            <button id="playPauseBtn">PLAY</button>
 
-            <button id="nextBtn">
-                NEXT
-            </button>
+            <button id="nextBtn">NEXT</button>
 
         </div>
 
@@ -414,8 +411,6 @@ audio{
         </label>
 
     </section>
-
-    <!-- VOICE LIST -->
 
     <h2 class="section-title">
         NEW CELEBRATION VOICES
@@ -446,22 +441,12 @@ audio{
 
 <script>
 
-/*
-========================================
-KULZZY CELEBRATION VOICES - ADMIN 1
-========================================
+/* BACKEND CONNECTION */
 
-EXPECTED BACKEND ENDPOINTS:
+const API_BASE =
+"https://kulzzy-celebration-voices.donshangti2.workers.dev";
 
-POST   /api/admin/login
-GET    /api/admin/voices
-DELETE /api/admin/voices/:id
-
-The Worker must verify the administrator password.
-Do not store the password inside this HTML file.
-*/
-
-const API_BASE = "";
+let adminToken = "";
 
 const loginBox = document.getElementById("loginBox");
 const dashboard = document.getElementById("dashboard");
@@ -486,16 +471,38 @@ const autoPlay = document.getElementById("autoPlay");
 
 let voices = [];
 let currentIndex = -1;
-let isPlaying = false;
 let loading = false;
+
+
+/* SAFE JSON RESPONSE */
+
+async function readResponse(response){
+
+    const text = await response.text();
+
+    if(!text){
+        throw new Error(
+            "The server returned an empty response. Please check the Worker."
+        );
+    }
+
+    try{
+        return JSON.parse(text);
+    }catch(error){
+        throw new Error(
+            "The server returned an invalid response. Check the backend connection."
+        );
+    }
+
+}
 
 
 /* LOGIN */
 
-loginBtn.addEventListener("click", login);
+loginBtn.addEventListener("click",login);
 
-passwordInput.addEventListener("keydown", event => {
-    if(event.key === "Enter"){
+passwordInput.addEventListener("keydown",event=>{
+    if(event.key==="Enter"){
         login();
     }
 });
@@ -505,12 +512,14 @@ async function login(){
     const password = passwordInput.value.trim();
 
     if(!password){
-        loginMessage.textContent = "Enter your administrator password.";
+        loginMessage.textContent =
+            "Enter your administrator password.";
         return;
     }
 
     loginBtn.disabled = true;
-    loginMessage.textContent = "Verifying administrator access...";
+    loginMessage.textContent =
+        "Verifying administrator access...";
 
     try{
 
@@ -518,7 +527,6 @@ async function login(){
             API_BASE + "/api/admin/login",
             {
                 method:"POST",
-                credentials:"include",
                 headers:{
                     "Content-Type":"application/json"
                 },
@@ -529,11 +537,21 @@ async function login(){
             }
         );
 
-        const result = await response.json();
+        const result = await readResponse(response);
 
         if(!response.ok || !result.success){
-            throw new Error(result.message || "Invalid password.");
+            throw new Error(
+                result.message || "Invalid password or login failed."
+            );
         }
+
+        if(!result.token){
+            throw new Error(
+                "Login response did not contain an authentication token."
+            );
+        }
+
+        adminToken = result.token;
 
         loginBox.style.display = "none";
         dashboard.style.display = "block";
@@ -573,19 +591,29 @@ async function loadVoices(){
             API_BASE + "/api/admin/voices",
             {
                 method:"GET",
-                credentials:"include"
+                headers:{
+                    "Authorization":"Bearer " + adminToken
+                }
             }
         );
 
         if(response.status === 401){
+
+            adminToken = "";
             logout();
-            throw new Error("Your session has expired. Please log in again.");
+
+            throw new Error(
+                "Your session has expired. Please log in again."
+            );
+
         }
 
-        const result = await response.json();
+        const result = await readResponse(response);
 
         if(!response.ok || !result.success){
-            throw new Error(result.message || "Unable to load recordings.");
+            throw new Error(
+                result.message || "Unable to load recordings."
+            );
         }
 
         voices = Array.isArray(result.voices)
@@ -595,10 +623,15 @@ async function loadVoices(){
         totalVoices.textContent = voices.length;
 
         if(currentIndex >= voices.length){
+
             currentIndex = -1;
+
             audioPlayer.pause();
             audioPlayer.removeAttribute("src");
-            nowPlaying.textContent = "No recording selected.";
+
+            nowPlaying.textContent =
+                "No recording selected.";
+
         }
 
         renderVoices();
@@ -642,10 +675,13 @@ function renderVoices(){
         const card = document.createElement("div");
 
         card.className =
-            "voice-card" + (index === currentIndex ? " active" : "");
+            "voice-card" +
+            (index === currentIndex ? " active" : "");
 
         const date = voice.createdAt
             ? new Date(voice.createdAt).toLocaleString()
+            : voice.created_at
+            ? new Date(voice.created_at).toLocaleString()
             : "Date unavailable";
 
         card.innerHTML = `
@@ -727,12 +763,10 @@ async function playVoice(index){
 
         await audioPlayer.play();
 
-        isPlaying = true;
         playPauseBtn.textContent = "PAUSE";
 
     }catch(error){
 
-        isPlaying = false;
         playPauseBtn.textContent = "PLAY";
 
         nowPlaying.textContent =
@@ -759,17 +793,21 @@ playPauseBtn.addEventListener("click",async()=>{
     if(audioPlayer.paused){
 
         try{
+
             await audioPlayer.play();
-            isPlaying = true;
+
             playPauseBtn.textContent = "PAUSE";
+
         }catch(error){
-            nowPlaying.textContent = "Unable to play this recording.";
+
+            nowPlaying.textContent =
+                "Unable to play this recording.";
+
         }
 
     }else{
 
         audioPlayer.pause();
-        isPlaying = false;
         playPauseBtn.textContent = "RESUME";
 
     }
@@ -817,7 +855,6 @@ previousBtn.addEventListener("click",async()=>{
 
 audioPlayer.addEventListener("ended",()=>{
 
-    isPlaying = false;
     playPauseBtn.textContent = "PLAY";
 
     if(autoPlay.checked){
@@ -829,12 +866,10 @@ audioPlayer.addEventListener("ended",()=>{
 });
 
 audioPlayer.addEventListener("play",()=>{
-    isPlaying = true;
     playPauseBtn.textContent = "PAUSE";
 });
 
 audioPlayer.addEventListener("pause",()=>{
-    isPlaying = false;
     playPauseBtn.textContent = "RESUME";
 });
 
@@ -843,24 +878,31 @@ audioPlayer.addEventListener("pause",()=>{
 
 async function deleteVoice(id){
 
-    if(!confirm("Are you sure you want to permanently delete this recording?")){
+    if(!confirm(
+        "Are you sure you want to permanently delete this recording?"
+    )){
         return;
     }
 
     try{
 
         const response = await fetch(
-            API_BASE + "/api/admin/voices/" + encodeURIComponent(id),
+            API_BASE + "/api/admin/voices/" +
+            encodeURIComponent(id),
             {
                 method:"DELETE",
-                credentials:"include"
+                headers:{
+                    "Authorization":"Bearer " + adminToken
+                }
             }
         );
 
-        const result = await response.json();
+        const result = await readResponse(response);
 
         if(!response.ok || !result.success){
-            throw new Error(result.message || "Delete failed.");
+            throw new Error(
+                result.message || "Delete failed."
+            );
         }
 
         if(currentIndex >= 0 && voices[currentIndex]?.id === id){
@@ -869,6 +911,7 @@ async function deleteVoice(id){
             audioPlayer.removeAttribute("src");
 
             currentIndex = -1;
+
             nowPlaying.textContent = "Recording deleted.";
             playPauseBtn.textContent = "PLAY";
 
@@ -914,12 +957,15 @@ function logout(){
 
     voices = [];
     currentIndex = -1;
-    isPlaying = false;
+
+    adminToken = "";
 
     dashboard.style.display = "none";
     loginBox.style.display = "block";
 
     playPauseBtn.textContent = "PLAY";
+
+    voiceList.innerHTML = "";
 
 }
 
