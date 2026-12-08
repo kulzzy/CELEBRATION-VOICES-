@@ -1,12 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Kulzzy Radio Celebration Voices</title>
-
-<style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Kulzzy Radio Customer Care</title><style>
 *{
     margin:0;
     padding:0;
@@ -99,7 +94,7 @@ body{
     position:relative;
 }
 
-/* CELEBRATION QUESTIONS */
+/* CUSTOMER CARE QUESTIONS */
 
 .question-list{
     display:flex;
@@ -281,70 +276,37 @@ button:active{
     }
     .timer{font-size:42px;}
 }
-</style>
-</head>
-
-<body>
-
-<div class="background"></div>
+</style></head><body><div class="background"></div>
 <div class="world"></div>
-<div class="stars"></div>
-
-<main class="container">
-
-<section class="question-list">
-
-    <div class="question-circle">
-        <p>WHAT ARE YOU CELEBRATING TODAY?</p>
-    </div>
-
-    <div class="question-circle">
-        <p>WHO ARE YOU CELEBRATING TODAY?</p>
-    </div>
-
-</section>
-
-<section class="instructions">
-
-    <p>Record 20 seconds of your celebration or someone you are celebrating.</p>
-
-    <p><span>✦</span> Mention your name.</p>
-
-    <p><span>✦</span> Mention your country.</p>
-
-    <p><span>✦</span> Mention the type of celebration, e.g. birthday, anniversary, childbirth, achievements or any other celebration.</p>
-
-</section>
-
-<section class="record-area">
-
-<div class="timer" id="timer">00:20</div>
-
-<div class="status" id="status">
-Ready to record your celebration voice.
+<div class="stars"></div><main class="container"><section class="question-list"><div class="question-circle">
+    <p>HOW CAN WE HELP YOU TODAY?</p>
 </div>
 
-<button class="record-btn" id="recordBtn">
+<div class="question-circle">
+    <p>WHAT WOULD YOU LIKE TO TELL KULZZY RADIO?</p>
+</div>
+
+</section><section class="instructions"><p>Record 20 seconds of your message to Kulzzy Radio. Share a complaint, appreciation, suggestion, feedback or anything you would like us to know.</p>
+
+<p><span>✦</span> Mention your name.</p>
+
+<p><span>✦</span> Mention your country.</p>
+
+<p><span>✦</span> Tell us what is on your mind. We are listening!</p>
+
+</section><section class="record-area"><div class="timer" id="timer">00:20</div><div class="status" id="status">
+Ready to record your message to Kulzzy Radio.
+</div><button class="record-btn" id="recordBtn">
 🎙 RECORD VOICE
-</button>
-
-<button class="submit-btn" id="submitBtn" disabled>
+</button><button class="submit-btn" id="submitBtn" disabled>
 SUBMIT VOICE TO KULZZY
-</button>
-
-</section>
-
-<div class="footer">
+</button></section><div class="footer">
 <strong>CELEBRATING LIVES EVERYDAY</strong>
 <br>
-KULZZY RADIO CELEBRATION VOICES
+KULZZY RADIO CUSTOMER CARE
 <br>
-GLOBAL VOICES. GLOBAL CELEBRATIONS.
-</div>
-
-</main>
-
-<script>
+YOUR VOICE MATTERS. WE ARE LISTENING.
+</div></main><script>
 
 const recordBtn=document.getElementById("recordBtn");
 const submitBtn=document.getElementById("submitBtn");
@@ -442,7 +404,7 @@ recordBtn.addEventListener("click",async()=>{
         '<span class="recording-dot"></span> RECORDING';
 
         statusDisplay.textContent=
-        "Your celebration voice is being recorded.";
+        "Your message to Kulzzy Radio is being recorded.";
 
         showTime(20);
 
@@ -480,7 +442,7 @@ submitBtn.addEventListener("click",async()=>{
     submitBtn.disabled=true;
 
     statusDisplay.textContent=
-    "Sending your celebration voice to Kulzzy Radio...";
+    "Sending your message to Kulzzy Radio Customer Care...";
 
     try{
 
@@ -510,7 +472,7 @@ submitBtn.addEventListener("click",async()=>{
         }
 
         statusDisplay.textContent=
-        "✓ YOUR VOICE HAS BEEN SUCCESSFULLY SENT TO KULZZY RADIO!";
+        "✓ YOUR MESSAGE HAS BEEN SUCCESSFULLY SENT TO KULZZY RADIO!";
 
         audioBlob=null;
         timerDisplay.textContent="00:20";
@@ -528,7 +490,5 @@ submitBtn.addEventListener("click",async()=>{
 
 });
 
-</script>
-
-</body>
+</script></body>
 </html>
