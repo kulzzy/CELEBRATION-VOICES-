@@ -1,12 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Kulzzy Celebration Voices - Admin 1</title>
-
-<style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Kulzzy Radio Customer Care - Admin 1</title><style>
 *{
     margin:0;
     padding:0;
@@ -326,120 +321,94 @@ audio{
     .header h1{font-size:19px;}
     .controls button{font-size:10px;padding:12px 5px;}
 }
-</style>
-</head>
-
-<body>
-
-<div class="background"></div>
-
-<main class="container">
-
-<header class="header">
+</style></head><body><div class="background"></div><main class="container"><header class="header">
     <h1>KULZZY RADIO</h1>
-    <p>CELEBRATION VOICES CONTROL ROOM</p>
-    <div class="badge">ADMIN PANEL 1 — NEW SUBMISSIONS</div>
-</header>
+    <p>CUSTOMER CARE CONTROL ROOM</p>
+    <div class="badge">ADMIN PANEL 1 — NEW MESSAGES</div>
+</header><!-- LOGIN --><section class="login-box" id="loginBox"><h2>ADMIN ACCESS</h2>
 
-<!-- LOGIN -->
+<p>
+    This is a private control panel for managing
+    customer messages, complaints, appreciation
+    and feedback submitted to Kulzzy Radio.
+</p>
 
-<section class="login-box" id="loginBox">
+<input
+    type="password"
+    id="adminPassword"
+    placeholder="Enter Admin 1 Password"
+    autocomplete="current-password"
+>
 
-    <h2>ADMIN ACCESS</h2>
+<button class="login-btn" id="loginBtn">
+    LOGIN TO CONTROL ROOM
+</button>
 
-    <p>
-        This is a private control panel for managing
-        newly submitted celebration voices.
-    </p>
+<div class="message" id="loginMessage"></div>
 
-    <input
-        type="password"
-        id="adminPassword"
-        placeholder="Enter Admin 1 Password"
-        autocomplete="current-password"
-    >
+</section><!-- DASHBOARD --><section class="dashboard" id="dashboard"><div class="stats">
 
-    <button class="login-btn" id="loginBtn">
-        LOGIN TO CONTROL ROOM
-    </button>
-
-    <div class="message" id="loginMessage"></div>
-
-</section>
-
-<!-- DASHBOARD -->
-
-<section class="dashboard" id="dashboard">
-
-    <div class="stats">
-
-        <div class="stat-card">
-            <strong id="totalVoices">0</strong>
-            <span>TOTAL VOICE SUBMISSIONS</span>
-        </div>
-
-        <div class="stat-card">
-            <strong id="remainingVoices">0</strong>
-            <span>REMAINING IN QUEUE</span>
-        </div>
-
+    <div class="stat-card">
+        <strong id="totalVoices">0</strong>
+        <span>TOTAL CUSTOMER MESSAGES</span>
     </div>
 
-    <section class="player">
-
-        <h2>LIVE BROADCAST PLAYER</h2>
-
-        <div class="now-playing" id="nowPlaying">
-            No recording selected.
-        </div>
-
-        <audio id="audioPlayer" controls preload="none"></audio>
-
-        <div class="controls">
-
-            <button id="previousBtn">PREVIOUS</button>
-
-            <button id="playPauseBtn">PLAY</button>
-
-            <button id="nextBtn">NEXT</button>
-
-        </div>
-
-        <label class="auto-control">
-            <input type="checkbox" id="autoPlay" checked>
-            Automatically play next recording
-        </label>
-
-    </section>
-
-    <h2 class="section-title">
-        NEW CELEBRATION VOICES
-    </h2>
-
-    <div id="voiceList">
-        <div class="empty">
-            Loading submitted recordings...
-        </div>
+    <div class="stat-card">
+        <strong id="remainingVoices">0</strong>
+        <span>REMAINING IN QUEUE</span>
     </div>
 
-    <button class="refresh-btn" id="refreshBtn">
-        ↻ REFRESH NEW SUBMISSIONS
-    </button>
-
-    <button class="logout-btn" id="logoutBtn">
-        LOG OUT
-    </button>
-
-</section>
-
-<div class="footer">
-    <strong>KULZZY RADIO</strong><br>
-    CELEBRATING LIVES EVERYDAY
 </div>
 
-</main>
+<section class="player">
 
-<script>
+    <h2>CUSTOMER MESSAGE PLAYER</h2>
+
+    <div class="now-playing" id="nowPlaying">
+        No recording selected.
+    </div>
+
+    <audio id="audioPlayer" controls preload="none"></audio>
+
+    <div class="controls">
+
+        <button id="previousBtn">PREVIOUS</button>
+
+        <button id="playPauseBtn">PLAY</button>
+
+        <button id="nextBtn">NEXT</button>
+
+    </div>
+
+    <label class="auto-control">
+        <input type="checkbox" id="autoPlay" checked>
+        Automatically play next recording
+    </label>
+
+</section>
+
+<h2 class="section-title">
+    NEW CUSTOMER MESSAGES
+</h2>
+
+<div id="voiceList">
+    <div class="empty">
+        Loading submitted customer messages...
+    </div>
+</div>
+
+<button class="refresh-btn" id="refreshBtn">
+    ↻ REFRESH NEW MESSAGES
+</button>
+
+<button class="logout-btn" id="logoutBtn">
+    LOG OUT
+</button>
+
+</section><div class="footer">
+    <strong>KULZZY RADIO</strong><br>
+    CELEBRATING LIVES EVERYDAY
+</div></main><script>
 
 /* BACKEND CONNECTION */
 
@@ -574,7 +543,7 @@ async function login(){
 }
 
 
-/* LOAD VOICES */
+/* LOAD CUSTOMER MESSAGES */
 
 async function loadVoices(){
 
@@ -583,7 +552,7 @@ async function loadVoices(){
     loading = true;
 
     voiceList.innerHTML =
-        '<div class="empty">Loading submitted recordings...</div>';
+        '<div class="empty">Loading submitted customer messages...</div>';
 
     try{
 
@@ -612,7 +581,7 @@ async function loadVoices(){
 
         if(!response.ok || !result.success){
             throw new Error(
-                result.message || "Unable to load recordings."
+                result.message || "Unable to load customer messages."
             );
         }
 
@@ -651,7 +620,7 @@ async function loadVoices(){
 }
 
 
-/* DISPLAY VOICE LIST */
+/* DISPLAY CUSTOMER MESSAGE LIST */
 
 function renderVoices(){
 
@@ -659,9 +628,9 @@ function renderVoices(){
 
         voiceList.innerHTML = `
             <div class="empty">
-                No celebration voices have been submitted yet.
+                No customer messages have been submitted yet.
                 <br><br>
-                New recordings will appear here when visitors submit them.
+                New messages will appear here when visitors contact Kulzzy Radio.
             </div>
         `;
 
@@ -687,7 +656,7 @@ function renderVoices(){
         card.innerHTML = `
             <div class="voice-top">
                 <span class="voice-number">
-                    VOICE #${index+1}
+                    MESSAGE #${index+1}
                 </span>
 
                 <span class="voice-date">
@@ -696,13 +665,13 @@ function renderVoices(){
             </div>
 
             <div class="voice-description">
-                Celebration details are included in the submitted recording.
+                Customer feedback, complaints and appreciation are included in the submitted recording.
             </div>
 
             <div class="voice-actions">
 
                 <button class="play-one" data-index="${index}">
-                    PLAY VOICE
+                    PLAY MESSAGE
                 </button>
 
                 <button class="delete-one" data-id="${escapeHTML(voice.id)}">
@@ -754,7 +723,7 @@ async function playVoice(index){
     audioPlayer.src = voice.audioUrl;
 
     nowPlaying.textContent =
-        "Now playing voice #" + (index+1);
+        "Now playing customer message #" + (index+1);
 
     renderVoices();
     updateQueue();
@@ -989,7 +958,5 @@ function escapeHTML(value){
 
 }
 
-</script>
-
-</body>
+</script></body>
 </html>
